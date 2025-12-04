@@ -1,10 +1,9 @@
 package modelo;
-import java.util.*;
-import java.time.*;
-import java.time.format.DateTimeFormatter;
 
+import java.time.LocalDate;
+import java.util.HashMap;
 
-class Cliente extends Persona {
+public class Cliente extends Persona {
 	private LocalDate fechaAlta;
 	private HashMap<String, Entrenamiento> entrenamientos;
 	private int contador;
@@ -17,25 +16,22 @@ class Cliente extends Persona {
 	}
 
 	public void agregarEntrenamiento(LocalDate fecha, String ejercicio, int repeticiones) {
-		String codigo = "WOD-" + contador++;
+		String codigo = "WOD-" + contador++;// un codigo unnico que cada vez se incrementa 1, se crea nuevo objeto de
+											// entrenamiento
 		entrenamientos.put(codigo, new Entrenamiento(fecha, ejercicio, repeticiones));
 	}
 
-	public void modificarFechasEntrenamientos() {
-		Iterator<Map.Entry<String, Entrenamiento>> it = entrenamientos.entrySet().iterator();
-		while (it.hasNext()) {
-			Map.Entry<String, Entrenamiento> entry = it.next();
-			Entrenamiento e = entry.getValue();
-			e.setFecha(e.getFecha().plusDays(1));
-		}
-	}
-
-	@Override
 	public void visualizar() {
 		System.out.println("CLIENTE → DNI: " + dni + ", Nombre: " + nombre + ", Fecha Alta: " + fechaAlta);
 		System.out.println("--- ENTRENAMIENTOS ---");
+		// recorre las claves del hashmap
 		for (String codigo : entrenamientos.keySet()) {
 			System.out.println(codigo + " → " + entrenamientos.get(codigo));
+			// Con la clave accedes al objeto Entrenaniento, es decir, al valor
+			Entrenamiento entrenamiento = entrenamientos.get(codigo);
+			// Mostrar la info de entrenamiento
+			System.out.println(entrenamiento.toString());
+
 		}
 	}
 }

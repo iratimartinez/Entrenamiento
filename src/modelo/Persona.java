@@ -10,5 +10,5 @@ abstract class Persona {
 	}
 
 	public abstract void visualizar();
-
+	
 }

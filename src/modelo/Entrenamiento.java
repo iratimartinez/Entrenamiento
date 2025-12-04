@@ -1,9 +1,7 @@
 package modelo;
-import java.util.*;
-import java.time.*;
-import java.time.format.DateTimeFormatter;
+import java.time.LocalDate;
 
-class Entrenamiento {
+public class Entrenamiento {
 	private LocalDate fecha;
 	private String ejercicio;
 	private int repeticiones;
@@ -27,3 +25,5 @@ class Entrenamiento {
 		return fecha + " | Ejercicio: " + ejercicio + " | Reps: " + repeticiones;
 	}
 }
+
+
